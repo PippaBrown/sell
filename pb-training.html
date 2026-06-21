@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PB Training</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Barlow', sans-serif; background: #f2f2f0; color: #1a1a1a; padding: 12px; }
+.page { background: #fff; padding: 20px 16px 24px; border-top: 6px solid #E5332A; }
+.header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1.5px solid #1a1a1a; }
+.label-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #E5332A; margin-bottom: 3px; }
+h1 { font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 900; line-height: 0.9; text-transform: uppercase; color: #1a1a1a; margin: 0; }
+h1 span { color: #E5332A; }
+.pb-label { font-family: 'Barlow Condensed', sans-serif; font-size: 8px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #888; display: block; margin-bottom: 1px; }
+.pb-time { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 900; color: #1a1a1a; line-height: 1; }
+.pb-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 8px; color: #888; margin-top: 2px; }
+.progress-section { margin-bottom: 16px; }
+.progress-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; flex-wrap: wrap; }
+.progress-meta .lbl { font-family: 'Barlow Condensed', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #888; }
+.progress-meta .best { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; color: #1a1a1a; }
+.bar-track { height: 8px; background: #ebebeb; overflow: hidden; margin-bottom: 3px; }
+.bar-fill { height: 100%; background: #E5332A; width: 0%; transition: width 0.4s; }
+.markers { display: flex; justify-content: space-between; }
+.markers span { font-family: 'Barlow Condensed', sans-serif; font-size: 8px; color: #aaa; font-weight: 600; }
+.run-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.run-table thead tr { background: #1a1a1a; color: #fff; }
+.run-table thead th { font-family: 'Barlow Condensed', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 4px; text-align: left; white-space: nowrap; }
+.run-table thead th.c { text-align: center; }
+.run-table thead th.th-num  { width: 20px; }
+.run-table thead th.th-date { width: 64px; }
+.run-table thead th.th-dist { width: 36px; }
+.run-table thead th.th-time { width: 46px; }
+.run-table thead th.th-pace { width: 38px; }
+.run-table thead th.th-5k   { width: 42px; }
+.run-table tbody tr { border-bottom: 1px solid #ebebeb; }
+.run-table tbody tr:nth-child(even) { background: #fafafa; }
+.run-table tbody tr.pb-row { background: #fff5f5 !important; }
+.run-table tbody td { padding: 0; vertical-align: middle; }
+.num { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; color: #bbb; padding: 7px 3px 7px 4px; }
+.run-table input { width: 100%; border: none; background: transparent; font-family: 'Barlow', sans-serif; font-size: 11px; color: #1a1a1a; padding: 7px 3px; outline: none; -webkit-appearance: none; }
+.run-table input::placeholder { color: #ddd; }
+.dist-cell input { font-family: 'Barlow Condensed', sans-serif !important; font-size: 12px !important; font-weight: 700 !important; -webkit-text-fill-color: #1a1a1a !important; }
+.dist-cell input::placeholder { font-weight: 400 !important; -webkit-text-fill-color: #ddd !important; }
+.time-cell input { font-family: 'Barlow Condensed', sans-serif !important; font-size: 13px !important; font-weight: 700 !important; color: #888 !important; -webkit-text-fill-color: #888 !important; }
+.time-cell input::placeholder { font-weight: 400 !important; font-size: 11px !important; -webkit-text-fill-color: #ddd !important; }
+.pace-cell { text-align: center; padding: 7px 2px; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; color: #bbb; }
+.equiv-cell { text-align: center; padding: 7px 2px; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; color: #bbb; }
+.date-cell input { text-align: left; padding-left: 0; padding-right: 14px; }
+.notes-cell input { color: #444 !important; -webkit-text-fill-color: #444 !important; }
+.notes-cell input::placeholder { font-weight: 400 !important; color: #ccc !important; -webkit-text-fill-color: #ccc !important; }
+.footer { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 14px; border-top: 1.5px solid #1a1a1a; }
+.motivation { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; color: #1a1a1a; line-height: 1.1; }
+.motivation span { color: #E5332A; }
+.footer-right { font-family: 'Barlow Condensed', sans-serif; font-size: 9px; color: #bbb; text-align: right; letter-spacing: 0.08em; text-transform: uppercase; }
+.add-btn { width: 100%; padding: 12px; border: none; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; background: #E5332A; color: #fff; border-radius: 0; margin-top: 12px; -webkit-appearance: none; }
+.save-indicator { font-family: 'Barlow Condensed', sans-serif; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: #bbb; text-align: center; padding-top: 6px; min-height: 20px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div>
+      <div class="label-tag">Marple Parkrun · 5km</div>
+      <h1>Beat<br>The <span>PB</span></h1>
+    </div>
+    <div style="text-align:right">
+      <span class="pb-label">All-time PB</span>
+      <div class="pb-time">25:10</div>
+      <div class="pb-sub">18 Apr 2015 · age 13</div>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-meta">
+      <span class="lbl">Best equiv parkrun pace</span>
+      <span class="best" id="best-label">Current best: —</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="bar"></div></div>
+    <div class="markers">
+      <span>34:00</span><span>31:00</span><span>28:00</span><span>25:10 ★</span>
+    </div>
+  </div>
+
+  <table class="run-table">
+    <thead>
+      <tr>
+        <th class="th-num"></th>
+        <th class="th-date">Date</th>
+        <th class="th-dist">Dist</th>
+        <th class="th-time">Time</th>
+        <th class="th-pace c">Pace</th>
+        <th class="th-5k c">≈ 5k</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="footer">
+    <div class="motivation">Why not <span>now?</span></div>
+    <div class="footer-right">Target: 25:10<br>You've done it before.</div>
+  </div>
+</div>
+
+<button class="add-btn" onclick="addRows()">+ Add 10 more rows</button>
+<div class="save-indicator" id="save-ind"></div>
+
+<script>
+const PB = 25*60+10, START = 34*60, DIST = 5.0, KEY = 'pb_v4';
+let total = 0, flashTimer;
+
+function t2s(s) {
+  const m = s.match(/^(\d{1,2}):(\d{2})$/);
+  return m ? +m[1]*60 + +m[2] : null;
+}
+function s2t(s) {
+  return Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+}
+function eqColor(e) {
+  if(e===null) return '#bbb';
+  const d=e-PB;
+  return d<=0?'#E5332A':d<=120?'#e8821a':d<=300?'#555':'#aaa';
+}
+
+function save() {
+  const rows=[];
+  for(let i=0;i<total;i++) rows.push({
+    date: (document.getElementById('d'+i)||{}).value||'',
+    dist: (document.getElementById('k'+i)||{}).value||'',
+    time: (document.getElementById('t'+i)||{}).value||'',
+    notes:(document.getElementById('n'+i)||{}).value||''
+  });
+  try { localStorage.setItem(KEY, JSON.stringify({total,rows})); } catch(e){}
+  const el=document.getElementById('save-ind');
+  el.textContent='Saved ✓';
+  clearTimeout(flashTimer);
+  flashTimer=setTimeout(()=>el.textContent='',1500);
+}
+
+function calc(i) {
+  const ts=t2s((document.getElementById('t'+i)||{}).value||'');
+  const d=parseFloat((document.getElementById('k'+i)||{}).value||'');
+  const pc=document.getElementById('p'+i);
+  const ec=document.getElementById('e'+i);
+  const tr=document.getElementById('r'+i);
+  if(ts&&d&&d>0) {
+    const pace=ts/d;
+    pc.textContent=s2t(pace); pc.style.color='#1a1a1a';
+    const eq=Math.round(pace*DIST);
+    ec.textContent=s2t(eq); ec.style.color=eqColor(eq);
+    if(eq<=PB) tr.classList.add('pb-row'); else tr.classList.remove('pb-row');
+  } else {
+    pc.textContent='—'; pc.style.color='#bbb';
+    ec.textContent='—'; ec.style.color='#bbb';
+    tr.classList.remove('pb-row');
+  }
+  updateBar(); save();
+}
+
+function updateBar() {
+  let best=null;
+  for(let i=0;i<total;i++) {
+    const ts=t2s((document.getElementById('t'+i)||{}).value||'');
+    const d=parseFloat((document.getElementById('k'+i)||{}).value||'');
+    if(ts&&d&&d>0) { const e=(ts/d)*DIST; if(best===null||e<best) best=e; }
+  }
+  const bar=document.getElementById('bar');
+  const lbl=document.getElementById('best-label');
+  if(best===null) { bar.style.width='0%'; lbl.textContent='Current best: —'; return; }
+  const pct=Math.max(0,Math.min(1,(START-best)/(START-PB)))*100;
+  bar.style.width=pct.toFixed(1)+'%';
+  lbl.textContent='Current best: '+s2t(Math.round(best));
+}
+
+function addRow(i, data) {
+  const tr=document.createElement('tr');
+  tr.id='r'+i;
+  tr.innerHTML=`
+    <td class="num">${i+1}</td>
+    <td class="date-cell"><input id="d${i}" placeholder="dd/mm/yy" value="${(data&&data.date)||''}"></td>
+    <td class="dist-cell"><input id="k${i}" placeholder="0.00" value="${(data&&data.dist)||''}"></td>
+    <td class="time-cell"><input id="t${i}" placeholder="00:00" value="${(data&&data.time)||''}"></td>
+    <td class="pace-cell" id="p${i}">—</td>
+    <td class="equiv-cell" id="e${i}">—</td>
+    <td class="notes-cell"><input id="n${i}" placeholder="legs, effort…" value="${(data&&data.notes)||''}"></td>
+  `;
+  document.getElementById('tbody').appendChild(tr);
+  const dEl=document.getElementById('d'+i);
+  const kEl=document.getElementById('k'+i);
+  const tEl=document.getElementById('t'+i);
+  const nEl=document.getElementById('n'+i);
+  dEl.addEventListener('input',()=>save());
+  dEl.addEventListener('blur',()=>save());
+  kEl.addEventListener('input',()=>calc(i));
+  kEl.addEventListener('blur',()=>calc(i));
+  tEl.addEventListener('input',()=>calc(i));
+  tEl.addEventListener('blur',()=>calc(i));
+  nEl.addEventListener('input',()=>save());
+  nEl.addEventListener('blur',()=>save());
+  if(data&&(data.time||data.dist)) calc(i);
+}
+
+function addRows() {
+  const s=total;
+  for(let i=s;i<s+10;i++){addRow(i,null);total++;}
+  save();
+}
+
+// Autosave every 10 seconds and on page hide
+setInterval(save, 10000);
+document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden') save(); });
+window.addEventListener('pagehide', save);
+
+// Init
+const saved=localStorage.getItem(KEY);
+if(saved) {
+  try {
+    const data=JSON.parse(saved);
+    const count=Math.max(data.total||0,20);
+    for(let i=0;i<count;i++){addRow(i,(data.rows||[])[i]||null);total++;}
+  } catch(e) {
+    for(let i=0;i<20;i++){addRow(i,null);total++;}
+  }
+} else {
+  for(let i=0;i<20;i++){addRow(i,null);total++;}
+  document.getElementById('d0').value='06/06/26';
+  document.getElementById('k0').value='4.60';
+  document.getElementById('t0').value='31:40';
+  document.getElementById('n0').value='baseline — first run back';
+  calc(0);
+}
+</script>
+</body>
+</html>
